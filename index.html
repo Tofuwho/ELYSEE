@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover extraordinary luxury products — precision timepieces, designer fragrances, and premium audio. Experience elegance redefined.">
+    <title>ÉLYSÉE — Luxury Redefined</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-trail" id="cursorTrail"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader__inner">
+            <div class="preloader__spinner"></div>
+            <span class="preloader__text">ÉLYSÉE</span>
+        </div>
+    </div>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav__container">
+            <a href="#" class="nav__logo">
+                <span class="nav__logo-text">ÉLYSÉE</span>
+            </a>
+
+            <ul class="nav__links" id="navLinks">
+                <li><a href="#hero" class="nav__link active">Home</a></li>
+                <li><a href="#product-watch" class="nav__link">Timepieces</a></li>
+                <li><a href="#product-perfume" class="nav__link">Fragrances</a></li>
+                <li><a href="#product-headphones" class="nav__link">Audio</a></li>
+                <li><a href="#gallery" class="nav__link">Gallery</a></li>
+                <li><a href="#contact" class="nav__link">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="nav__cta">Explore Collection</a>
+
+            <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-menu__links">
+            <li><a href="#hero" class="mobile-menu__link">Home</a></li>
+            <li><a href="#product-watch" class="mobile-menu__link">Timepieces</a></li>
+            <li><a href="#product-perfume" class="mobile-menu__link">Fragrances</a></li>
+            <li><a href="#product-headphones" class="mobile-menu__link">Audio</a></li>
+            <li><a href="#gallery" class="mobile-menu__link">Gallery</a></li>
+            <li><a href="#contact" class="mobile-menu__link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <section class="hero" id="hero">
+        <!-- Particles -->
+        <div class="hero__particles" id="particles"></div>
+
+        <!-- Decorative lines -->
+        <div class="parallax-layer parallax-layer--1">
+            <div class="deco-line deco-line--1"></div>
+        </div>
+        <div class="parallax-layer parallax-layer--2">
+            <div class="deco-line deco-line--2"></div>
+        </div>
+        <div class="parallax-layer parallax-layer--3">
+            <div class="deco-ring deco-ring--1"></div>
+        </div>
+
+        <div class="hero__content">
+            <p class="hero__overline reveal">EST. 2024 — LUXURY COLLECTION</p>
+            <h1 class="hero__title">
+                <span class="hero__title-line reveal delay-1">Elegance</span>
+                <span class="hero__title-line reveal delay-2">Redefined</span>
+            </h1>
+            <p class="hero__subtitle reveal delay-3">Where craftsmanship meets extraordinary design. Discover our curated collection of the world's finest luxury products.</p>
+            <div class="hero__actions reveal delay-4">
+                <a href="#product-watch" class="btn btn--primary">Discover Now</a>
+                <a href="#gallery" class="btn btn--ghost">View Gallery</a>
+            </div>
+        </div>
+
+        <div class="hero__scroll-indicator" id="scrollIndicator">
+            <span>Scroll to explore</span>
+            <div class="hero__scroll-arrow">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PRODUCT 1: WATCH ===================== -->
+    <section class="product-section" id="product-watch">
+        <div class="product-section__bg-text" aria-hidden="true">CHRONOS</div>
+
+        <div class="parallax-layer parallax-layer--accent">
+            <div class="deco-line deco-line--accent"></div>
+        </div>
+
+        <div class="product-section__container">
+            <div class="product-section__image-wrap reveal-left" data-product-wrap="watch">
+                <div class="product-section__glow"></div>
+                <div class="product-section__ring"></div>
+                <div class="product-section__image" id="watchImage">
+                    <img src="assets/images/watch.jpg" alt="Chronos Sovereign luxury chronograph watch" loading="lazy">
+                </div>
+                <div class="view-badge" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    360° + Exploded View
+                </div>
+            </div>
+
+            <div class="product-section__content reveal-right">
+                <span class="product-section__overline">Precision Timepiece</span>
+                <h2 class="product-section__name">Chronos<br><em>Sovereign</em></h2>
+                <p class="product-section__description">
+                    Masterfully engineered with 312 individual components, the Chronos Sovereign embodies centuries of horological tradition. 
+                    Its 42mm case, forged from 18-karat gold and grade-5 titanium, houses a self-winding caliber with 72-hour power reserve. 
+                    Every facet is hand-finished by master artisans in our Geneva atelier.
+                </p>
+
+                <div class="product-section__features">
+                    <span class="feature-tag">Swiss Movement</span>
+                    <span class="feature-tag">18K Gold</span>
+                    <span class="feature-tag">Sapphire Crystal</span>
+                    <span class="feature-tag">72hr Reserve</span>
+                    <span class="feature-tag">100m Water Resistant</span>
+                </div>
+
+                <div class="product-section__price-row">
+                    <span class="product-section__price">$24,500</span>
+                    <span class="product-section__limited">Limited Edition — 250 Pieces</span>
+                </div>
+
+                <div class="product-section__actions">
+                    <a href="#contact" class="btn btn--gold">Reserve Yours</a>
+                    <button class="btn btn--icon" aria-label="View 360° and Exploded" data-tooltip="360° + Exploded" data-product-view="watch">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PRODUCT 2: PERFUME ===================== -->
+    <section class="product-section product-section--reverse" id="product-perfume">
+        <div class="product-section__bg-text" aria-hidden="true">AURA</div>
+
+        <div class="parallax-layer parallax-layer--accent-2">
+            <div class="deco-line deco-line--accent-2"></div>
+        </div>
+
+        <div class="product-section__container">
+            <div class="product-section__image-wrap reveal-right" data-product-wrap="perfume">
+                <div class="product-section__glow product-section__glow--warm"></div>
+                <div class="product-section__ring"></div>
+                <div class="product-section__image" id="perfumeImage">
+                    <img src="assets/images/perfume.jpg" alt="Aura Noire luxury designer perfume" loading="lazy">
+                </div>
+                <div class="view-badge" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    360° + Exploded View
+                </div>
+            </div>
+
+            <div class="product-section__content reveal-left">
+                <span class="product-section__overline">Designer Fragrance</span>
+                <h2 class="product-section__name">Aura<br><em>Noire</em></h2>
+                <p class="product-section__description">
+                    A symphony of rare ingredients sourced from five continents. Aura Noire opens with Calabrian bergamot and black pepper, 
+                    unfolding into a heart of Turkish rose absolute and Laotian oud. The base — aged Indian sandalwood and Venezuelan tonka bean — 
+                    lingers for over 14 hours, evolving with your skin's unique chemistry.
+                </p>
+
+                <div class="product-section__features">
+                    <span class="feature-tag">Eau de Parfum</span>
+                    <span class="feature-tag">100ml</span>
+                    <span class="feature-tag">Natural Oud</span>
+                    <span class="feature-tag">14hr Longevity</span>
+                    <span class="feature-tag">Hand-Blown Bottle</span>
+                </div>
+
+                <div class="product-section__price-row">
+                    <span class="product-section__price">$890</span>
+                    <span class="product-section__limited">Artisan Collection — Seasonal Release</span>
+                </div>
+
+                <div class="product-section__actions">
+                    <a href="#contact" class="btn btn--gold">Add to Collection</a>
+                    <button class="btn btn--icon" aria-label="View 360° and Exploded" data-tooltip="360° + Exploded" data-product-view="perfume">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PRODUCT 3: HEADPHONES ===================== -->
+    <section class="product-section" id="product-headphones">
+        <div class="product-section__bg-text" aria-hidden="true">SONIX</div>
+
+        <div class="parallax-layer parallax-layer--accent-3">
+            <div class="deco-line deco-line--accent-3"></div>
+        </div>
+
+        <div class="product-section__container">
+            <div class="product-section__image-wrap reveal-left" data-product-wrap="headphones">
+                <div class="product-section__glow product-section__glow--cool"></div>
+                <div class="product-section__ring"></div>
+                <div class="product-section__image" id="headphonesImage">
+                    <img src="assets/images/headphones.jpg" alt="Sonix Elara premium wireless headphones" loading="lazy">
+                </div>
+                <div class="view-badge" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    360° + Exploded View
+                </div>
+            </div>
+
+            <div class="product-section__content reveal-right">
+                <span class="product-section__overline">Premium Audio</span>
+                <h2 class="product-section__name">Sonix<br><em>Elara</em></h2>
+                <p class="product-section__description">
+                    Audiophile-grade wireless headphones redefining sonic perfection. Custom 50mm beryllium drivers deliver 
+                    5Hz–52kHz frequency response with breathtaking clarity. Adaptive hybrid ANC with 11 microphones creates 
+                    an immersive sanctuary of sound. The memory-foam cushions, wrapped in Italian lambskin, 
+                    provide cloud-like comfort for marathon listening sessions up to 40 hours.
+                </p>
+
+                <div class="product-section__features">
+                    <span class="feature-tag">Beryllium Drivers</span>
+                    <span class="feature-tag">Hybrid ANC</span>
+                    <span class="feature-tag">40hr Battery</span>
+                    <span class="feature-tag">Hi-Res LDAC</span>
+                    <span class="feature-tag">Lambskin Cushions</span>
+                </div>
+
+                <div class="product-section__price-row">
+                    <span class="product-section__price">$1,290</span>
+                    <span class="product-section__limited">Rose Gold Edition — Now Available</span>
+                </div>
+
+                <div class="product-section__actions">
+                    <a href="#contact" class="btn btn--gold">Order Now</a>
+                    <button class="btn btn--icon" aria-label="View 360° and Exploded" data-tooltip="360° + Exploded" data-product-view="headphones">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== GALLERY SECTION ===================== -->
+    <section class="gallery" id="gallery">
+        <div class="gallery__header reveal">
+            <span class="gallery__overline">Curated Showcase</span>
+            <h2 class="gallery__title">The Collection</h2>
+            <p class="gallery__subtitle">Swipe to explore each masterpiece in detail</p>
+        </div>
+
+        <div class="gallery__track" id="galleryTrack">
+            <!-- Card 1 -->
+            <div class="gallery__card glass" data-tilt>
+                <div class="gallery__card-image">
+                    <img src="assets/images/watch.jpg" alt="Chronos Sovereign side view" loading="lazy">
+                </div>
+                <div class="gallery__card-content">
+                    <span class="gallery__card-category">Timepiece</span>
+                    <h3 class="gallery__card-title">Chronos Sovereign</h3>
+                    <p class="gallery__card-text">312 components. 72-hour power. Infinite elegance.</p>
+                    <span class="gallery__card-price">$24,500</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="gallery__card glass" data-tilt>
+                <div class="gallery__card-image">
+                    <img src="assets/images/perfume.jpg" alt="Aura Noire bottle detail" loading="lazy">
+                </div>
+                <div class="gallery__card-content">
+                    <span class="gallery__card-category">Fragrance</span>
+                    <h3 class="gallery__card-title">Aura Noire</h3>
+                    <p class="gallery__card-text">Five continents. One unforgettable scent.</p>
+                    <span class="gallery__card-price">$890</span>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="gallery__card glass" data-tilt>
+                <div class="gallery__card-image">
+                    <img src="assets/images/headphones.jpg" alt="Sonix Elara detail view" loading="lazy">
+                </div>
+                <div class="gallery__card-content">
+                    <span class="gallery__card-category">Audio</span>
+                    <h3 class="gallery__card-title">Sonix Elara</h3>
+                    <p class="gallery__card-text">Beryllium precision. Lambskin luxury. 40hrs endurance.</p>
+                    <span class="gallery__card-price">$1,290</span>
+                </div>
+            </div>
+
+            <!-- Duplicate cards for richer scrolling -->
+            <div class="gallery__card glass" data-tilt>
+                <div class="gallery__card-image">
+                    <img src="assets/images/watch.jpg" alt="Chronos Sovereign top view" loading="lazy">
+                </div>
+                <div class="gallery__card-content">
+                    <span class="gallery__card-category">Timepiece</span>
+                    <h3 class="gallery__card-title">Movement Detail</h3>
+                    <p class="gallery__card-text">Geneva-striped bridges. Blued steel hands.</p>
+                    <span class="gallery__card-price">Bespoke</span>
+                </div>
+            </div>
+
+            <div class="gallery__card glass" data-tilt>
+                <div class="gallery__card-image">
+                    <img src="assets/images/perfume.jpg" alt="Aura Noire packaging" loading="lazy">
+                </div>
+                <div class="gallery__card-content">
+                    <span class="gallery__card-category">Fragrance</span>
+                    <h3 class="gallery__card-title">Gift Edition</h3>
+                    <p class="gallery__card-text">Hand-crafted wooden box with suede interior.</p>
+                    <span class="gallery__card-price">$1,100</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery__controls">
+            <button class="gallery__arrow gallery__arrow--left" id="galleryLeft" aria-label="Scroll left">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="gallery__dots" id="galleryDots"></div>
+            <button class="gallery__arrow gallery__arrow--right" id="galleryRight" aria-label="Scroll right">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================== CTA / NEWSLETTER ===================== -->
+    <section class="cta" id="contact">
+        <div class="cta__bg-gradient"></div>
+        <div class="cta__container reveal">
+            <span class="cta__overline">Stay Informed</span>
+            <h2 class="cta__title">Be First to Experience<br><em>Extraordinary</em></h2>
+            <p class="cta__text">Join our exclusive circle for early access to new collections, private events, and bespoke offerings.</p>
+
+            <form class="cta__form" id="ctaForm" autocomplete="off">
+                <div class="cta__input-wrap">
+                    <input type="email" class="cta__input" placeholder="Enter your email" required id="ctaEmail">
+                    <button type="submit" class="cta__submit">
+                        <span>Subscribe</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+                <p class="cta__disclaimer">By subscribing, you agree to receive exclusive communications. Unsubscribe anytime.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__col footer__col--brand">
+                <span class="footer__logo">ÉLYSÉE</span>
+                <p class="footer__tagline">Where craftsmanship meets extraordinary design.</p>
+                <div class="footer__socials">
+                    <a href="#" class="footer__social" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="#" class="footer__social" aria-label="Twitter / X">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l6.5 8L4 20h2l5.5-6.8L16 20h4l-7-8.5L20 4h-2l-5 6.2L9 4H4z"/></svg>
+                    </a>
+                    <a href="#" class="footer__social" aria-label="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="4"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="#" class="footer__social" aria-label="Pinterest">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6c-3 0-5 2.5-5 5 0 1.5.8 3 2 3.5.1-.8.3-1.5.4-2l-.2-.5c-.3-.5-.5-1.2-.5-2 0-2 1.5-3.8 3.5-3.8 1.8 0 3 1.2 3 2.8 0 2-.8 3.5-2 3.5-.7 0-1.2-.5-1-1.2.2-.8.5-1.5.5-2 0-.5-.3-.9-.8-.9-1 0-1.5 1-1.5 2 0 .8.3 1.3.3 1.3l-1 4.5c-.2 1 0 2.5 0 2.5h.5s.5-1.5.8-2.5l.5-2c.3.5 1 .8 1.5.8 2.5 0 4.2-2.3 4.2-5C17 8 14.8 6 12 6z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer__col">
+                <h4 class="footer__heading">Collections</h4>
+                <ul class="footer__list">
+                    <li><a href="#product-watch">Timepieces</a></li>
+                    <li><a href="#product-perfume">Fragrances</a></li>
+                    <li><a href="#product-headphones">Audio</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col">
+                <h4 class="footer__heading">Company</h4>
+                <ul class="footer__list">
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Ateliers</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col">
+                <h4 class="footer__heading">Support</h4>
+                <ul class="footer__list">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Care Guide</a></li>
+                    <li><a href="#">Warranty</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <p>&copy; 2024 ÉLYSÉE. All rights reserved.</p>
+            <div class="footer__legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== PRODUCT VIEWER MODAL ===================== -->
+    <div class="viewer-modal" id="viewerModal" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+        <div class="viewer-overlay" id="viewerOverlay"></div>
+        <div class="viewer-panel">
+
+            <!-- Header -->
+            <div class="viewer-header">
+                <div class="viewer-info">
+                    <span class="viewer-category" id="viewerCategory">Precision Timepiece</span>
+                    <h3 class="viewer-title" id="viewerTitle">Chronos Sovereign</h3>
+                </div>
+                <button class="viewer-close" id="viewerClose" aria-label="Close viewer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="viewer-tabs">
+                <button class="viewer-tab viewer-tab--active" id="tab360">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    360° View
+                </button>
+                <button class="viewer-tab" id="tabExploded">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+                    Exploded View
+                </button>
+            </div>
+
+            <!-- 360° Section -->
+            <div class="viewer-section viewer-section--360" id="section360">
+                <div class="viewer-360-stage" id="stage360">
+                    <div class="viewer-360-perspective">
+                        <div class="viewer-360-card" id="card360">
+                            <div class="viewer-360-front">
+                                <img class="viewer-360-img" id="img360front" src="" alt="">
+                                <div class="viewer-360-glare" id="glare360"></div>
+                            </div>
+                            <div class="viewer-360-back">
+                                <img class="viewer-360-img" id="img360back" src="" alt="">
+                                <div class="viewer-360-back-shade"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="viewer-360-shadow"></div>
+                </div>
+                <canvas class="viewer-arc-canvas" id="arc360" width="220" height="44"></canvas>
+                <div class="viewer-drag-hint" id="dragHint">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                    <span>Drag to rotate</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 19l7-7-7-7"/></svg>
+                </div>
+                <div class="viewer-angle" id="angleDisplay">0°</div>
+            </div>
+
+            <!-- Exploded Section -->
+            <div class="viewer-section viewer-section--exploded" id="sectionExploded" style="display:none">
+                <div class="exploded-arena" id="explodedArena">
+                    <div class="exploded-center" id="explodedCenter">
+                        <img class="exploded-center-img" id="imgExploded" src="" alt="">
+                        <div class="exploded-center-glow"></div>
+                    </div>
+                    <svg class="exploded-svg" id="explodedSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+                    <div class="exploded-parts" id="explodedParts"></div>
+                </div>
+            </div>
+
+            <!-- Description Bar -->
+            <div class="viewer-desc-bar">
+                <p class="viewer-desc" id="viewerDesc">Drag left or right to explore every angle of this masterpiece.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
