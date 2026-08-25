@@ -1,0 +1,449 @@
+﻿/* ==========================================================================
+   Ã‰LYSÃ‰E â€” Luxury Products Landing Page
+   Complete Design System & Styles
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CSS Custom Properties / Design Tokens
+   ========================================================================== */
+:root {
+  /* Colors â€” Deep Dark Luxury */
+  --color-bg-base: #0a0a0a;
+  --color-bg-surface: #111111;
+  --color-bg-elevated: #1a1a1a;
+  --color-bg-card: #141414;
+
+  /* Gold Palette */
+  --color-gold: #D4AF37;
+  --color-gold-dark: #B8960C;
+  --color-gold-light: #F4E29F;
+  --color-gold-muted: rgba(212, 175, 55, 0.25);
+  --color-gold-subtle: rgba(212, 175, 55, 0.08);
+
+  /* Text Colors */
+  --color-text-primary: #f5f0e8;
+  --color-text-secondary: #b8b0a0;
+  --color-text-muted: #706a5e;
+
+  /* Fonts */
+  --font-heading: 'Playfair Display', 'Georgia', serif;
+  --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+
+  /* Premium Easings */
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.45, 0, 0.15, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.26, 1.55);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  /* Transitions */
+  --transition-fast: 0.3s var(--ease-luxury);
+  --transition-medium: 0.6s var(--ease-luxury);
+  --transition-slow: 1s var(--ease-luxury);
+
+  /* Shadows */
+  --shadow-gold-glow: 0 0 30px rgba(212, 175, 55, 0.15), 0 0 60px rgba(212, 175, 55, 0.05);
+  --shadow-card: 0 25px 50px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.4);
+
+  /* Z-Index Scale */
+  --z-behind: -1;
+  --z-base: 1;
+  --z-content: 10;
+  --z-overlay: 100;
+  --z-nav: 500;
+  --z-modal: 900;
+  --z-preloader: 1000;
+  --z-cursor: 9999;
+}
+
+/* ==========================================================================
+   2. Global Reset & Base Styles
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+ul { list-style: none; }
+button { font-family: var(--font-body); }
+
+/* Selection */
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-bg-base);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--color-bg-base); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+/* ==========================================================================
+   3. Preloader
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-bg-base);
+  z-index: var(--z-preloader);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s var(--ease-luxury), visibility 0.8s var(--ease-luxury);
+}
+
+.preloader.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.preloader__spinner {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-gold-muted);
+  border-top-color: var(--color-gold);
+  border-radius: 50%;
+  animation: spin-gold 1s infinite linear;
+}
+
+.preloader__text {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  letter-spacing: 6px;
+  color: var(--color-gold);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   4. Custom Cursor
+   ========================================================================== */
+.custom-cursor,
+.custom-cursor-trail {
+  display: none;
+}
+
+@media (pointer: fine) {
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    top: -5px;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    transition: width 0.25s var(--ease-luxury),
+                height 0.25s var(--ease-luxury),
+                background-color 0.25s,
+                margin 0.25s var(--ease-luxury);
+    will-change: transform;
+  }
+
+  .custom-cursor.cursor--hover {
+    width: 40px;
+    height: 40px;
+    margin: -15px 0 0 -15px;
+    background-color: transparent;
+    border: 1.5px solid var(--color-gold);
+  }
+
+  .custom-cursor-trail {
+    display: block;
+    position: fixed;
+    top: -20px;
+    left: -20px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: calc(var(--z-cursor) - 1);
+    will-change: transform;
+    transition: width 0.3s var(--ease-luxury),
+                height 0.3s var(--ease-luxury),
+                border-color 0.3s,
+                margin 0.3s var(--ease-luxury);
+  }
+
+  .custom-cursor-trail.trail--hover {
+    width: 60px;
+    height: 60px;
+    margin: -10px 0 0 -10px;
+    border-color: rgba(212, 175, 55, 0.1);
+  }
+
+  body { cursor: none; }
+  a, button, input { cursor: none; }
+}
+
+/* ==========================================================================
+   5. Page Transition
+   ========================================================================== */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-bg-base);
+  z-index: calc(var(--z-preloader) - 1);
+  transform: translateY(100%);
+  transition: transform 0.8s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.page-transition.active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   6. Navigation
+   ========================================================================== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: var(--z-nav);
+  transition: all var(--transition-fast);
+}
+
+.nav-scrolled {
+  background-color: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+}
+
+.nav__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem 4%;
+  transition: padding var(--transition-fast);
+}
+
+.nav-scrolled .nav__container {
+  padding: 0.8rem 4%;
+}
+
+.nav__logo-text {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--color-gold);
+  text-transform: uppercase;
+}
+
+.nav__links {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.nav__link {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-text-secondary);
+  position: relative;
+  padding: 0.3rem 0;
+  transition: color var(--transition-fast);
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+  transition: width 0.4s var(--ease-luxury);
+}
+
+.nav__link:hover,
+.nav__link.active {
+  color: var(--color-text-primary);
+}
+
+.nav__link:hover::after,
+.nav__link.active::after {
+  width: 100%;
+}
+
+.nav__cta {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 0.7rem 1.5rem;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-luxury);
+  z-index: -1;
+}
+
+.nav__cta:hover {
+  color: var(--color-bg-base);
+}
+
+.nav__cta:hover::before {
+  transform: scaleX(1);
+}
+
+/* Hamburger */
+.nav__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 4px;
+  z-index: calc(var(--z-nav) + 10);
+}
+
+.nav__hamburger span {
+  display: block;
+  width: 26px;
+  height: 1.5px;
+  background-color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+  transform-origin: center;
+}
+
+.nav__hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.nav__hamburger.active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav__hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0.97);
+  z-index: calc(var(--z-nav) - 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s var(--ease-luxury);
+}
+
+.mobile-menu.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-menu__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.mobile-menu__link {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.mobile-menu.active .mobile-menu__link {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s var(--ease-luxury),
+              transform 0.5s var(--ease-luxury),
+              color var(--transition-fast);
+}
+
+.mobile-menu.active .mobile-menu__link:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu.active .mobile-menu__link:nth-child(2) { transition-delay: 0.15s; }
+.mobile-menu.active .mobile-menu__link:nth-child(3) { transition-delay: 0.2s; }
+.mobile-menu.active .mobile-menu__link:nth-child(4) { transition-delay: 0.25s; }
+.mobile-menu.active .mobile-menu__link:nth-child(5) { transition-delay: 0.3s; }
+.mobile-menu.active .mobile-menu__link:nth-child(6) { transition-delay: 0.35s; }
+
+.mobile-menu__link:hover {
+  color: var(--color-gold);
+}
+
